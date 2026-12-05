@@ -135,6 +135,7 @@ SOURCE CONTEXT:
     )
     return response.text or "The AI model returned an empty response."
 
+
 def analyze_conflicts(api_key, topic, hits):
     if not hits:
         return "No matching evidence was retrieved."
@@ -167,7 +168,7 @@ EVIDENCE:
     client = genai.Client(api_key=api_key)
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt
     )
 
