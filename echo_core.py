@@ -138,28 +138,37 @@ SOURCE CONTEXT:
 def analyze_conflicts(api_key, topic, hits):
     if not hits:
         return "No matching evidence was retrieved."
+
     context = "\n\n".join(
         f"[{h['filename']}, page {h['page']}]\n{h['text']}"
         for h in hits
     )
+
     prompt = f"""
 You are reviewing organizational records for possible contradictions.
+
 Topic: {topic}
-Compare only the supplied evidence. Do not assume two statements conflict unless they refer to the same subject, scope and time.
+
+Compare only the supplied evidence.
+
 Return:
-1. Possible conflicting statements (quote briefly and cite [filename, page]).
+1. Possible conflicting statements.
 2. Why they may conflict.
 3. Whether dates or context could explain the difference.
 4. Questions a human reviewer should resolve.
-If no conflict is evident, say so. Mark uncertain findings as POSSIBLE, not confirmed.
+
+If no conflict is evident, say so.
+Mark uncertain findings as POSSIBLE, not confirmed.
 
 EVIDENCE:
 {context}
 """
+
     client = _gemini_client(api_key)
 
-response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=prompt
-)
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt
+    )
+
     return response.text or "No analysis was returned."
