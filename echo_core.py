@@ -156,8 +156,10 @@ If no conflict is evident, say so. Mark uncertain findings as POSSIBLE, not conf
 EVIDENCE:
 {context}
 """
-    response = _gemini_client(api_key).models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
-    )
+    client = _gemini_client(api_key)
+
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=prompt
+)
     return response.text or "No analysis was returned."
